@@ -137,7 +137,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
           {profile.seriesTag}
         </motion.p>
 
-        <motion.div variants={item} className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist">
+        <motion.div variants={item} className="hero-meta mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist">
           <span className="rounded border border-white/25 px-1.5 py-px text-[10px] font-bold tracking-wider text-bone">MERN</span>
           {meta.map((m, i) => (
             <span key={m} className="flex items-center gap-3">
@@ -147,15 +147,15 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
           ))}
         </motion.div>
 
-        <motion.p variants={item} className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/90 sm:text-xs sm:tracking-[0.34em]">
+        <motion.p variants={item} className="hero-tagline mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/90 sm:text-xs sm:tracking-[0.34em]">
           {profile.tagline.join(' • ')}
         </motion.p>
 
-        <motion.p variants={item} className="mt-4 max-w-xl text-[15px] leading-relaxed text-bone/80 sm:text-base">
+        <motion.p variants={item} className="hero-intro mt-4 max-w-xl text-[15px] leading-relaxed text-bone/80 sm:text-base">
           {profile.intro}
         </motion.p>
 
-        <motion.div variants={item} className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 lg:mt-8 lg:justify-start">
+        <motion.div variants={item} className="hero-actions mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 lg:mt-8 lg:justify-start">
           <Magnetic className="sm:flex-none">
             <button
               type="button"

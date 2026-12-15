@@ -24,6 +24,7 @@ html {
   position: relative;
   background: var(--color-ink);
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 html.lenis,
@@ -44,7 +45,7 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
   text-rendering: optimizeLegibility;
 }
 
@@ -133,6 +134,29 @@ main { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   .hero-portrait { top: 0; bottom: auto; height: 200%; animation: none; }
   .hero-copy { padding-top: clamp(190px, 31svh, 310px); }
   .hero-title { max-width: 65%; font-size: clamp(3rem, 14vw, 6rem); }
+}
+@media (max-width: 639px) {
+  .hero-copy {
+    min-height: 100svh;
+    justify-content: flex-end;
+    padding-top: 30svh;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+  .hero-copy > :first-child { margin-bottom: 6px; }
+  .hero-title { font-size: clamp(2.7rem, 13vw, 4.5rem); }
+  .hero-meta { margin-top: 10px; gap: 5px 8px; font-size: 11px; }
+  .hero-meta > span { gap: 8px; }
+  .hero-tagline { margin-top: 8px; font-size: 9px; letter-spacing: 0.12em; }
+  .hero-intro {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .hero-actions { margin-top: 14px; }
 }
 @media (min-width: 1024px) {
   .hero-visual { height: auto; }
