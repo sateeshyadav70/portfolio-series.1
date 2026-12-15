@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
 import { certifications, education, profile, projects, type ProfileId } from '../data/portfolio';
-import { useFinePointer } from '../hooks/useMedia';
+import { useDesktop, useFinePointer } from '../hooks/useMedia';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
 import { SeriesMark } from './Poster';
@@ -22,6 +22,7 @@ const stackCards = [
 export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => void; onResume: () => void; profileId: ProfileId }) {
   const ref = useRef<HTMLElement>(null);
   const fine = useFinePointer();
+  const desktop = useDesktop();
   const { scrollTo } = useSmoothScroll();
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
@@ -82,7 +83,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
       {/* portrait */}
       <motion.div
         className="hero-visual absolute inset-x-0 top-0 z-[2] flex items-end justify-center lg:bottom-0 lg:left-auto lg:right-[3vw] lg:top-20 lg:h-auto lg:w-[54vw] xl:right-[6vw] xl:w-[48vw]"
-        style={{ y: imgY, scale: imgScale, opacity: fade }}
+        style={desktop ? { y: imgY, scale: imgScale, opacity: fade } : undefined}
       >
         <motion.div
           className="relative h-full w-full lg:h-[86vh]"
@@ -121,7 +122,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
       {/* copy */}
       <motion.div
         className="hero-copy gutter relative z-[4] flex flex-col pb-20 lg:min-h-[100svh] lg:max-w-[52vw] lg:justify-center lg:pb-0 lg:pt-24"
-        style={{ y: textY, opacity: fade }}
+        style={desktop ? { y: textY, opacity: fade } : undefined}
         variants={container}
         initial="hidden"
         animate="show"
@@ -191,7 +192,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
         </motion.div>
       </motion.div>
 
-      <motion.div aria-hidden className="pointer-events-none absolute inset-0 z-[5] bg-ink" style={{ opacity: blackout }} />
+      {desktop && <motion.div aria-hidden className="pointer-events-none absolute inset-0 z-[5] bg-ink" style={{ opacity: blackout }} />}
     </section>
   );
 }

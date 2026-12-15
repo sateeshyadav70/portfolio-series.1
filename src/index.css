@@ -130,7 +130,7 @@ main { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
     -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
   }
-  .hero-portrait { top: 0; bottom: auto; height: 200%; }
+  .hero-portrait { top: 0; bottom: auto; height: 200%; animation: none; }
   .hero-copy { padding-top: clamp(190px, 31svh, 310px); }
   .hero-title { max-width: 65%; font-size: clamp(3rem, 14vw, 6rem); }
 }
