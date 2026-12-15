@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
-import { achievements, certifications, education, profile, projects, type ProfileId } from '../data/portfolio';
+import { certifications, education, profile, projects, type ProfileId } from '../data/portfolio';
 import { useFinePointer } from '../hooks/useMedia';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
@@ -11,6 +11,13 @@ const item = {
   hidden: { opacity: 0, y: 28, filter: 'blur(10px)' },
   show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.9, ease: EASE } },
 };
+
+const stackCards = [
+  { name: 'MongoDB', role: 'Database', icon: 'mongodb/47A248', position: 'left-[0%] top-[30%]', delay: 0 },
+  { name: 'Express', role: 'Backend framework', icon: 'express/FFFFFF', position: 'right-[0%] top-[22%]', delay: 0.8 },
+  { name: 'React', role: 'Frontend library', icon: 'react/61DAFB', position: 'left-[2%] bottom-[27%]', delay: 1.6 },
+  { name: 'Node.js', role: 'JavaScript runtime', icon: 'nodedotjs/5FA04E', position: 'right-[0%] bottom-[30%]', delay: 2.4 },
+];
 
 export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => void; onResume: () => void; profileId: ProfileId }) {
   const ref = useRef<HTMLElement>(null);
@@ -32,8 +39,6 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
   const imgRotY = useTransform(px, [-1, 1], [-4, 4]);
   const imgRotX = useTransform(py, [-1, 1], [3, -3]);
   const imgShiftX = useTransform(px, [-1, 1], [-10, 10]);
-  const chipX = useTransform(px, [-1, 1], [18, -18]);
-  const chipY = useTransform(py, [-1, 1], [12, -12]);
   const glowX = useTransform(px, [-1, 1], ['-6%', '6%']);
 
   const meta = [
@@ -41,12 +46,6 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
     'B.Tech CSE',
     `${projects.length} Projects`,
     `${certifications.length} Certifications`,
-  ];
-
-  const floating = [
-    { text: education[0].period, sub: 'B.Tech CSE', pos: 'left-[2%] top-[30%]', depth: 1 },
-    { text: `${achievements[0].title}`, sub: achievements[0].org, pos: 'right-[0%] top-[18%]', depth: -1 },
-    { text: 'React · Node.js · MongoDB', sub: 'MERN stack', pos: 'right-[4%] bottom-[24%]', depth: 0.6 },
   ];
 
   return (
@@ -62,10 +61,18 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
     >
       {/* atmosphere */}
       <motion.div aria-hidden className="absolute inset-0" style={{ x: glowX }}>
-        <div className="absolute right-[-10%] top-[-10%] h-[90vh] w-[80vw] rounded-full bg-[radial-gradient(closest-side,rgba(229,19,43,0.38),rgba(229,19,43,0.08)_55%,transparent)] blur-2xl lg:right-[-4%] lg:w-[60vw]" />
+        <div className="absolute right-[-10%] top-[-10%] h-[90vh] w-[80vw] rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.38),rgba(37,99,235,0.08)_55%,transparent)] blur-2xl lg:right-[-4%] lg:w-[60vw]" />
         <div className="absolute bottom-[-20%] left-[-10%] h-[70vh] w-[60vw] rounded-full bg-[radial-gradient(closest-side,rgba(90,20,120,0.25),transparent)] blur-2xl" />
       </motion.div>
       <Particles className="z-[1]" />
+      <div aria-hidden="true" className="hero-code-field">
+        <div className="hero-code-column hero-code-column-one">
+          <div className="hero-code-scroll">{[0, 1, 2, 3, 4, 5].map((copy) => <pre key={copy}>{`const create = () => {\n  ideas.map(build);\n  return innovation;\n};\n\nasync function deploy() {\n  await code.connect();\n  return future.build();\n}\n\n<Developer />\n{ creativity: true }\n`}</pre>)}</div>
+        </div>
+        <div className="hero-code-column hero-code-column-two">
+          <div className="hero-code-scroll">{[0, 1, 2, 3, 4, 5].map((copy) => <pre key={copy}>{`import { ideas } from 'mind';\n\nconst stack = {\n  frontend: 'React',\n  backend: 'Node.js',\n  cloud: 'AWS',\n};\n\nwhile (learning) {\n  create();\n  improve();\n}\n\nexport default build;\n`}</pre>)}</div>
+        </div>
+      </div>
       <div aria-hidden className="absolute inset-0 z-[1] overflow-hidden">
         <span className="light-streak left-[40%] top-[22%] w-[50vw]" style={{ animationDelay: '1.2s' }} />
         <span className="light-streak left-[30%] top-[64%] w-[40vw]" style={{ animationDelay: '3.6s' }} />
@@ -74,7 +81,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
 
       {/* portrait */}
       <motion.div
-        className="absolute inset-x-0 top-12 z-[2] flex h-[64svh] items-end justify-center sm:h-[70svh] lg:bottom-0 lg:left-auto lg:right-[3vw] lg:top-20 lg:h-auto lg:w-[54vw] xl:right-[6vw] xl:w-[48vw]"
+        className="hero-visual absolute inset-x-0 top-0 z-[2] flex items-end justify-center lg:bottom-0 lg:left-auto lg:right-[3vw] lg:top-20 lg:h-auto lg:w-[54vw] xl:right-[6vw] xl:w-[48vw]"
         style={{ y: imgY, scale: imgScale, opacity: fade }}
       >
         <motion.div
@@ -84,34 +91,36 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
           animate={{ clipPath: 'inset(-30% -30% -10% -30%)', opacity: 1 }}
           transition={{ duration: 1.6, ease: EASE, delay: 0.1 }}
         >
-          {/* rim light ring */}
-          <div aria-hidden className="absolute bottom-[8%] left-1/2 h-[78%] w-[78%] -translate-x-1/2 rounded-full border border-crimson-2/20 shadow-[0_0_120px_rgba(229,19,43,0.35),inset_0_0_80px_rgba(229,19,43,0.18)]" />
           <img
             src={profile.portrait.src}
             srcSet={profile.portrait.srcSet}
             sizes="(max-width: 1024px) 100vw, 54vw"
             alt={profile.portrait.alt}
 
-            className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:linear-gradient(to_bottom,black_62%,transparent_97%)]"
+            className="hero-portrait absolute bottom-0 left-1/2 h-full w-auto max-w-none object-contain object-bottom drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)]"
           />
           {/* crimson rim light on the image edge */}
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_80%_30%,rgba(255,61,90,0.16),transparent_70%)] mix-blend-screen" />
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_80%_30%,rgba(96,165,250,0.16),transparent_70%)] mix-blend-screen" />
 
-          {/* floating UI chips */}
-          {floating.map((f, i) => (
-            <FloatChip key={f.text} {...f} index={i} mx={chipX} my={chipY} />
+          {stackCards.map((card) => (
+            <div key={card.name} className={`hero-stack-card glass absolute hidden items-center gap-3 rounded-xl px-4 py-3 lg:flex ${card.position}`} style={{ animationDelay: `${card.delay}s` }}>
+              <img src={`https://cdn.simpleicons.org/${card.icon}`} alt="" className="h-8 w-8 shrink-0" loading="lazy" />
+              <div>
+                <p className="text-sm font-semibold text-bone">{card.name}</p>
+                <p className="mt-0.5 text-[10px] uppercase tracking-[0.15em] text-mist">{card.role}</p>
+              </div>
+            </div>
           ))}
+
         </motion.div>
       </motion.div>
 
       {/* readability gradients */}
-      <div aria-hidden className="absolute inset-x-0 top-[40svh] z-[3] h-[36svh] bg-gradient-to-b from-transparent via-ink/70 to-ink lg:hidden" />
       <div aria-hidden className="absolute inset-0 z-[3] hidden bg-[linear-gradient(90deg,var(--color-ink)_0%,rgba(7,7,10,0.7)_32%,transparent_58%)] lg:block" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 z-[3] h-48 bg-gradient-to-t from-ink to-transparent" />
 
       {/* copy */}
       <motion.div
-        className="gutter relative z-[4] flex min-h-[100svh] flex-col justify-end pb-16 pt-[54svh] sm:pb-20 lg:max-w-[52vw] lg:justify-center lg:pb-0 lg:pt-24"
+        className="hero-copy gutter relative z-[4] flex flex-col pb-20 lg:min-h-[100svh] lg:max-w-[52vw] lg:justify-center lg:pb-0 lg:pt-24"
         style={{ y: textY, opacity: fade }}
         variants={container}
         initial="hidden"
@@ -120,7 +129,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
         <motion.div variants={item} className="mb-3 text-lg">
           <SeriesMark />
         </motion.div>
-        <motion.h1 variants={item} className="font-display leading-[0.82] tracking-[0.02em] text-bone" style={{ fontSize: 'clamp(4rem, 12vw, 11rem)' }}>
+        <motion.h1 variants={item} className="hero-title font-display leading-[0.82] tracking-[0.02em] text-bone">
           <span className="shimmer-text">{profile.firstName}</span>
         </motion.h1>
         <motion.p variants={item} className="mt-1 font-sans text-sm font-bold tracking-[0.62em] text-crimson-2 sm:text-base">
@@ -145,27 +154,27 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
           {profile.intro}
         </motion.p>
 
-        <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
-          <Magnetic>
+        <motion.div variants={item} className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3 lg:mt-8">
+          <Magnetic className="min-w-[120px] flex-1 sm:flex-none">
             <button
               type="button"
               data-cursor="play"
               onClick={onPlay}
-              className="flex min-h-12 items-center gap-3 rounded-md bg-bone px-6 py-3 text-[15px] font-bold text-ink transition hover:bg-white sm:px-8"
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-bone px-4 py-3 text-sm font-bold text-ink transition hover:bg-white sm:w-auto sm:gap-3 sm:px-8 sm:text-[15px]"
             >
               <span className="text-lg">▶</span> Play Intro
             </button>
           </Magnetic>
-          <Magnetic>
+          <Magnetic className="min-w-[120px] flex-1 sm:flex-none">
             {profileId === 'recruiter' ? (
-              <button type="button" onClick={onResume} className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8">
+              <button type="button" onClick={onResume} className="glass flex min-h-12 w-full items-center justify-center gap-2 rounded-md px-4 py-3 text-sm font-semibold text-bone transition hover:bg-white/15 sm:w-auto sm:gap-3 sm:px-8 sm:text-[15px]">
                 <span className="text-lg">⤓</span> View Resume
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => scrollTo('#originals')}
-                className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8"
+                className="glass flex min-h-12 w-full items-center justify-center gap-2 rounded-md px-4 py-3 text-sm font-semibold text-bone transition hover:bg-white/15 sm:w-auto sm:gap-3 sm:px-8 sm:text-[15px]"
               >
                 <span className="text-xl leading-none">＋</span> My Work
               </button>
@@ -187,23 +196,3 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
   );
 }
 
-type MV = ReturnType<typeof useTransform<number, number>>;
-
-function FloatChip({ text, sub, pos, depth, index, mx, my }: { text: string; sub: string; pos: string; depth: number; index: number; mx: MV; my: MV }) {
-  const x = useTransform(mx, (n: number) => n * depth);
-  const y = useTransform(my, (n: number) => n * depth);
-  return (
-    <motion.div
-      className={`glass absolute hidden rounded-xl px-4 py-2.5 md:block ${pos}`}
-      style={{ x, y }}
-      initial={{ opacity: 0, filter: 'blur(6px)' }}
-      animate={{ opacity: 1, filter: 'blur(0px)' }}
-      transition={{ duration: 0.9, delay: 1.2 + index * 0.18, ease: EASE }}
-    >
-      <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 5 + index, repeat: Infinity, ease: 'easeInOut' }}>
-        <p className="text-sm font-semibold text-bone">{text}</p>
-        <p className="text-[10px] uppercase tracking-[0.2em] text-mist">{sub}</p>
-      </motion.div>
-    </motion.div>
-  );
-}

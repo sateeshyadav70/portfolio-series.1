@@ -43,7 +43,7 @@ The static site is written to `dist/` and can be deployed as-is to Vercel, Netli
 
 **Resume:** `public/assets/Sateesh_Kumar_Resume.pdf`.
 
-**Photo:** replace `public/assets/sateesh-portrait.png` with a transparent portrait, then run:
+**Photo:** replace `public/assets/hero-full-body.png` with a portrait, then run:
 
 ```bash
 npm run images

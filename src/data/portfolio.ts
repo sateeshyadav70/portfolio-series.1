@@ -28,9 +28,9 @@ export const profile = {
   },
   resumePdf: "/assets/Sateesh_Kumar_Resume.pdf",
   portrait: {
-    src: "/assets/portrait-720.webp",
+    src: "/assets/hero-full-body-720.webp",
     srcSet:
-      "/assets/portrait-420.webp 420w, /assets/portrait-720.webp 720w, /assets/portrait-1100.webp 1100w",
+      "/assets/hero-full-body-420.webp 420w, /assets/hero-full-body-720.webp 720w, /assets/hero-full-body-1100.webp 1100w",
     alt: "Portrait of Sateesh Kumar",
   },
   interests: ["MERN Stack", "Cloud & DevOps", "AI / RAG Systems"],
@@ -80,10 +80,10 @@ export type Project = {
 };
 
 const crimson: Palette = {
-  from: "#24060b",
-  via: "#6e0d1d",
-  to: "#09070a",
-  accent: "#ff3d5a",
+  from: "#0b1f47",
+  via: "#1e40af",
+  to: "#050914",
+  accent: "#60a5fa",
 };
 const amber: Palette = {
   from: "#1c1003",
@@ -653,7 +653,7 @@ export const viewerProfiles: {
     id: "sateesh",
     name: "Sateesh",
     blurb: "The full series, in order",
-    color: "#e5132b",
+    color: "#2563eb",
     order: ["about", "journey", "originals", "picks", "skills", "moments", "story"],
   },
   {
