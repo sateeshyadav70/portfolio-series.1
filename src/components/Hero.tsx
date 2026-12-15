@@ -155,8 +155,8 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
           {profile.intro}
         </motion.p>
 
-        <motion.div variants={item} className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3 lg:mt-8">
-          <Magnetic className="min-w-[120px] flex-1 sm:flex-none">
+        <motion.div variants={item} className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 lg:mt-8 lg:justify-start">
+          <Magnetic className="sm:flex-none">
             <button
               type="button"
               data-cursor="play"
@@ -166,7 +166,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
               <span className="text-lg">▶</span> Play Intro
             </button>
           </Magnetic>
-          <Magnetic className="min-w-[120px] flex-1 sm:flex-none">
+          <Magnetic className="sm:flex-none">
             {profileId === 'recruiter' ? (
               <button type="button" onClick={onResume} className="glass flex min-h-12 w-full items-center justify-center gap-2 rounded-md px-4 py-3 text-sm font-semibold text-bone transition hover:bg-white/15 sm:w-auto sm:gap-3 sm:px-8 sm:text-[15px]">
                 <span className="text-lg">⤓</span> View Resume
